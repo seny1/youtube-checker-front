@@ -23,15 +23,15 @@ const apiRequest = async <T>(
   options: RequestInit = {},
   includeClientId = true
 ): Promise<T> => {
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...options.headers,
+    ...(options.headers as Record<string, string>),
   };
 
   if (includeClientId) {
     const clientId = localStorage.getItem('clientId');
     if (clientId) {
-      headers.clientId = clientId;
+      headers['clientId'] = clientId;
     }
   }
 
